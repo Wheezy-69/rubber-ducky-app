@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Brand colors for the Rubber Ducky app */
+    /* Base palette: warm yellow + clean white */
+    --color-duck-primary: #eab308; /* yellow-500 */
+    --color-duck-primary-soft: #fef9c3; /* yellow-100 */
+    --color-duck-accent: #facc15; /* yellow-400 */
+    --color-duck-surface: #ffffff;
+}
+
+@layer base {
+    body {
+        @apply bg-gradient-to-b from-yellow-50 via-white to-yellow-100 text-slate-900 font-sans antialiased;
+    }
+}
+
+@layer components {
+    .btn-duck-primary {
+        @apply inline-flex items-center gap-1.5 px-4 py-2 rounded-md font-semibold
+            bg-duck-primary text-slate-900
+            shadow-sm border border-duck-accent/60
+            hover:bg-duck-accent hover:border-duck-primary
+            focus:outline-none focus:ring-2 focus:ring-duck-accent focus:ring-offset-2 focus:ring-offset-white
+            text-sm transition-colors;
+    }
+
+    .btn-duck-ghost {
+        @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium
+            text-slate-800 bg-white/70 border border-duck-primary-soft
+            hover:bg-duck-primary-soft hover:border-duck-accent
+            focus:outline-none focus:ring-2 focus:ring-duck-accent focus:ring-offset-2 focus:ring-offset-white
+            transition-colors;
+    }
+
+    .card-duck {
+        @apply bg-white/95 border border-duck-primary-soft rounded-xl shadow-sm
+            hover:shadow-md transition-shadow;
+    }
+
+    .badge-duck-muted {
+        @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs
+            bg-duck-primary-soft text-slate-800 border border-duck-accent/40;
+    }
+}
