@@ -4,7 +4,13 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DuckyController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [DuckyController::class, 'index'])->name('duckies.index');
+Route::get('/', [DuckyController::class, 'index'])
+    ->middleware('auth')
+    ->name('duckies.index');
+
+Route::get('/duckies', function () {
+    return redirect()->route('duckies.index');
+})->middleware('auth');
 
 Route::middleware('auth')->group(function () {
     Route::get('/duckies/create', [DuckyController::class, 'create'])->name('duckies.create');
