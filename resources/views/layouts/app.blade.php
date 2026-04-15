@@ -51,12 +51,17 @@
                         </button>
                     </form>
                 @else
-                    <a href="{{ route('login') }}" class="btn-duck-ghost">
-                        Log in
-                    </a>
-                    <a href="{{ route('register') }}" class="btn-duck-primary">
-                        Sign up
-                    </a>
+                    @unless (request()->routeIs('login'))
+                        <a href="{{ route('login') }}" class="btn-duck-ghost">
+                            Log in
+                        </a>
+                    @endunless
+
+                    @unless (request()->routeIs('register'))
+                        <a href="{{ route('register') }}" class="btn-duck-primary">
+                            Sign up
+                        </a>
+                    @endunless
                 @endauth
             </nav>
         </div>
